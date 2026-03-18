@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>ELECTRICITY CONSUMPTION CLASSIFIER</title>
+
+    <style>
+        
+        body{
+            background-color: bisque;
+            font-family: Georgia, 'Times New Roman', Times, serif;
+        }
+
+        h2 {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class = container>
+        <h2>ELECTRICITY CONSUMPTION CLASSIFIER</h2>
+
+    <input type="number" id="avgConsum" placeholder="Input your Usage (KWH)">
+    <button onclick="result()">RESULT</button>
+    
+    <p id="output"></p>
+    </div>
+
+	<script>
+        function result() {
+        let avgConsum = parseFloat(document.getElementById('avgConsum').value);
+		
+        if (avgConsum >= 0 && avgConsum <= 100) {
+            document.write("Usage: "+ avgConsum + "<br>" + "Discounted electricity rates.")
+
+         } else if (avgConsum > 100 && avgConsum <= 200) {
+            document.write("Usage:" + avgConsum + "<br>" + "Normal residential rate.")
+
+         } else if (avgConsum > 200 && avgConsum <= 300) {
+            document.write("Usage:" + avgConsum + "<br>" + "Typical electricity usage.")
+
+         } else if (avgConsum > 300 && avgConsum <= 500) {
+            document.write("Usage:" + avgConsum + "<br>" + "Higher electricity usage.")
+
+         } else if (avgConsum > 500) {
+            document.write("Usage:"+ avgConsum + "<br>" + "Heavy electricity users.")
+
+        } else {
+            document.write("Usage:"+ avgConsum + "<br>" + "Invalid. Please input a positive number.")
+
+        }
+   }
+		
+	</script>
+</body>
+</html>
